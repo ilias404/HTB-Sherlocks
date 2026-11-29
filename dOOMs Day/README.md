@@ -56,4 +56,11 @@ Ans: `ZZZZZZZZZZ`
 
 ## Task 4: The exploit deliberately occupied the Apache worker pool with stalled multipart uploads, forcing the exploit's requests to land on the same single worker so that memory is leaked from the same process heap. How many workers did the exploit deliberately occupy?
 
+to find the number of workers we need to find the number of post requests sent from the attackers IP `192.168.72.1` 
+
+<img width="1080" height="223" alt="image" src="https://github.com/user-attachments/assets/e644ee9a-f6fa-4461-9b1d-27936d6c4ba1" />
+
+Ans: `149`
+
+## Task 5: Which two CVEs are chained together to achieve remote code execution?
 
