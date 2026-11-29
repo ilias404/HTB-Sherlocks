@@ -65,11 +65,7 @@ It contained a Netcat-based scanning loop targeting the internal `192.168.18.0/2
 for ip in {1..254}; do nc -zvw 1 192.168.18.$ip 1-65535 2>&1 | grep -E "succeeded|open"; done
 ```
 
-**Answer:**
-
-```bash
-for ip in {1..254}; do nc -zvw 1 192.168.18.$ip 1-65535 2>&1 | grep -E "succeeded|open"; done
-```
+**Answer:** `for ip in {1..254}; do nc -zvw 1 192.168.18.$ip 1-65535 2>&1 | grep -E "succeeded|open"; done`
 
 ## Task 7: What was the exfiltration URI where the attacker exfiltrated a sensitive file?
 
