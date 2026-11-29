@@ -8,3 +8,12 @@
 > Suspicious traffic was observed from a misconfigured jumpbox to a suspicious domain. You have been provided with evidence pulled from the jumpbox server. Determine how the attackers gained access to the server and what activity they performed afterwards.
 
 # Task 1: What Linux distribution name and version was the targeted server running?
+
+we can find the distro name in `/etc/os-release`: 
+
+<img width="1701" height="351" alt="image" src="https://github.com/user-attachments/assets/6b8328a7-1434-4fda-bf3d-ebec0cedd41d" />
+
+Ans: `Alpine Linux 3.24.3`
+
+# Task 2: What is the CVE ID of the vulnerability abused by the attacker to gain access?
+
