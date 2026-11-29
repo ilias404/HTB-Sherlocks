@@ -39,7 +39,7 @@ frame contains "multipart/form-data"
 The results revealed multiple multipart upload requests. One notable lead was the unusual multipart boundary:
 
 ```text
-boundary=ZZZZZZ
+boundary=ZZZZZZZZZZ
 ```
 
 We also investigated the presence of `PHP_SESSION_UPLOAD_PROGRESS` to correlate the upload requests with the PHP2Shell exploitation mechanism.
@@ -47,3 +47,13 @@ We also investigated the presence of `PHP_SESSION_UPLOAD_PROGRESS` to correlate 
 By examining the timestamps of the suspicious requests and identifying the earliest anomalous request originating from the attacker's IP address, we established the beginning of the exploitation attempt.
 
 **Answer:** `2026-10-28 08:42:52`
+
+## Task 3: To occupy the worker pool, the exploit sent stalled multipart uploads. What is the value of the boundary separator used in these requests?
+
+we found it in the previous quesiton
+
+Ans: `ZZZZZZZZZZ`
+
+## Task 4: The exploit deliberately occupied the Apache worker pool with stalled multipart uploads, forcing the exploit's requests to land on the same single worker so that memory is leaked from the same process heap. How many workers did the exploit deliberately occupy?
+
+
