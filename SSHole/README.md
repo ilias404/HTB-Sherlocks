@@ -84,3 +84,6 @@ The investigation revealed an attack chain involving an authentication bypass, u
 The attacker exploited **CVE-2026-123158** to gain access through the `adminsvc` account, used Netcat to discover accessible services across the internal network, and ultimately exfiltrated sensitive information to an external endpoint.
 
 This Sherlock demonstrates the importance of Linux authentication security, shell history analysis, and log investigation when reconstructing attacker activity.
+
+<img width="597" height="437" alt="image" src="https://github.com/user-attachments/assets/7788b97f-7ec4-46fc-bcce-001c7086c1d3" />
+
