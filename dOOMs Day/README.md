@@ -67,3 +67,10 @@ Ans: `149`
 <img width="700" height="163" alt="image" src="https://github.com/user-attachments/assets/81877291-4e9e-4c6d-a6ad-b68b6da36a43" />
 
 Ans: `CVE-2026-109618, CVE-2026-109619`
+
+## Task 6: The exploit used the Out of Memory (OOM) primitive during exploitation. What was the PHP memory limit, in bytes, that the exploit exhausted to trigger the out-of-memory vulnerability?
+
+<img width="1919" height="198" alt="image" src="https://github.com/user-attachments/assets/ebb67dfd-8bf0-4884-89e2-f5f8b2634e67" />
+
+
+Ans:`134217728` 
