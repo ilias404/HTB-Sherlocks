@@ -64,3 +64,6 @@ Ans: `149`
 
 ## Task 5: Which two CVEs are chained together to achieve remote code execution?
 
+<img width="700" height="163" alt="image" src="https://github.com/user-attachments/assets/81877291-4e9e-4c6d-a6ad-b68b6da36a43" />
+
+Ans: `CVE-2026-109618, CVE-2026-109619`
