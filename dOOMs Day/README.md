@@ -70,7 +70,8 @@ Ans: `CVE-2026-109618, CVE-2026-109619`
 
 ## Task 6: The exploit used the Out of Memory (OOM) primitive during exploitation. What was the PHP memory limit, in bytes, that the exploit exhausted to trigger the out-of-memory vulnerability?
 
-<img width="1919" height="198" alt="image" src="https://github.com/user-attachments/assets/ebb67dfd-8bf0-4884-89e2-f5f8b2634e67" />
-
+<img width="1919" height="198" alt="image" src="https://github.com/user-attachments/assets/a40622f9-3cd7-4c91-9de8-0564e1a89d12" />
 
 Ans:`134217728` 
+
+## Task 7: The exploit leaks heap memory from the server to retrieve a heap address value, which is then used to facilitate the remote code execution process. What is the name of the cookie through which this leaked data is delivered to the attacker?
