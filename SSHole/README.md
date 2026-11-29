@@ -25,5 +25,6 @@ Ans: `CVE-2026-123158`
 
 # Task 3: When did the attacker exploit the vulnerability?
 
+<img width="1322" height="447" alt="image" src="https://github.com/user-attachments/assets/3ffc7416-5592-4572-9e9c-040b27943303" />
 
 
