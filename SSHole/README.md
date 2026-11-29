@@ -17,3 +17,13 @@ Ans: `Alpine Linux 3.24.3`
 
 # Task 2: What is the CVE ID of the vulnerability abused by the attacker to gain access?
 
+a simple google search leads us to the following:
+
+<img width="681" height="531" alt="image" src="https://github.com/user-attachments/assets/236729c1-052a-4460-a75e-cde5b9810de5" />
+
+Ans: `CVE-2026-123158`
+
+# Task 3: When did the attacker exploit the vulnerability?
+
+
+
