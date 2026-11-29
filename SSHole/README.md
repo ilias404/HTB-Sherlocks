@@ -1,62 +1,90 @@
 # SSHole
 
-<img width="399" height="501" alt="image" src="https://github.com/user-attachments/assets/c008d9d1-0a27-4b28-a6d0-3c0dfc2d18be" />
+![SSHole](https://github.com/user-attachments/assets/c008d9d1-0a27-4b28-a6d0-3c0dfc2d18be)
 
-# Sherlock Scenario
+## Sherlock Scenario
 
-> Sherlock Overview:
-> Suspicious traffic was observed from a misconfigured jumpbox to a suspicious domain. You have been provided with evidence pulled from the jumpbox server. Determine how the attackers gained access to the server and what activity they performed afterwards.
+> **Sherlock Overview:**
+> Suspicious traffic was observed from a misconfigured jumpbox to a suspicious domain. Evidence was collected from the jumpbox server to determine how the attackers gained initial access and what actions they performed afterwards.
 
-# Task 1: What Linux distribution name and version was the targeted server running?
+---
 
-we can find the distro name in `/etc/os-release`: 
+## Task 1: What Linux distribution name and version was the targeted server running?
 
-<img width="1701" height="351" alt="image" src="https://github.com/user-attachments/assets/6b8328a7-1434-4fda-bf3d-ebec0cedd41d" />
+The `/etc/os-release` file contains information about the installed Linux distribution, including its name and version.
 
-Ans: `Alpine Linux 3.24.3`
+![OS Release](https://github.com/user-attachments/assets/6b8328a7-1434-4fda-bf3d-ebec0cedd41d)
 
-# Task 2: What is the CVE ID of the vulnerability abused by the attacker to gain access?
+**Answer:** `Alpine Linux 3.24.3`
 
-a simple google search leads us to the following:
+## Task 2: What is the CVE ID of the vulnerability abused by the attacker to gain access?
 
-<img width="681" height="531" alt="image" src="https://github.com/user-attachments/assets/236729c1-052a-4460-a75e-cde5b9810de5" />
+A search based on the identified authentication bypass vulnerability led to the corresponding CVE identifier.
 
-Ans: `CVE-2026-123158`
+![CVE Identification](https://github.com/user-attachments/assets/236729c1-0522-4460-a75e-cde5b9810de5)
 
-# Task 3: When did the attacker exploit the vulnerability?
+**Answer:** `CVE-2026-123158`
 
-first lets check if we find the asterisk in one of our users in /etc/shadow
+## Task 3: When did the attacker exploit the vulnerability?
 
-<img width="1322" height="447" alt="image" src="https://github.com/user-attachments/assets/3ffc7416-5592-4572-9e9c-040b27943303" />
+The investigation started with `/etc/shadow`, where the `adminsvc` account was found to contain an unusual `*` password field.
 
-we indeed find one which means that the attacker likely used this cve to exploit the target system
+To identify the exploitation time, the available logs under `/var/log/` were examined for entries associated with this account.
 
-the username exploited is adminsvc, lets search for any entries of this username in the logs provided in /var.log
+![Shadow Analysis](https://github.com/user-attachments/assets/3ffc7416-5592-4572-9e9c-040b27943303)
 
-<img width="1343" height="114" alt="image" src="https://github.com/user-attachments/assets/edcc3e98-17a5-4dbd-ac8f-7bfe75140332" />
+![Log Analysis](https://github.com/user-attachments/assets/edcc3e98-17a5-4dbd-ac8f-7bfe75140332)
 
-Ans: `2026-11-06 11:27:08`
+The corresponding log entry revealed the timestamp associated with the exploitation.
 
-# Task 4: Which user account was abused by the attacker?
+**Answer:** `2026-11-06 11:27:08`
 
-Ans: `adminsvc`
+## Task 4: Which user account was abused by the attacker?
 
-# Task 5: What string value causes the authentication bypass?
+Analysis of `/etc/shadow` and the corresponding log entries identified the compromised account.
 
-Ans: `*`
+**Answer:** `adminsvc`
 
-# Task 6: What command did the attacker use to scan the network reachable via the jumpbox, allowing them to target internal developer systems?
+## Task 5: What string value causes the authentication bypass?
 
-under /home/adminsvc/.ash_history we can find the command used to scan the nework and reach internal developer systems:
+The authentication bypass was triggered by the special character found in the password field of the compromised account.
 
-<img width="1104" height="432" alt="image" src="https://github.com/user-attachments/assets/928b1add-5020-485a-be99-02eca1a0076f" />
+**Answer:** `*`
 
-Ans: `for ip in {1..254}; do nc -zvw 1 192.168.18.$ip 1-65535 2>&1 | grep -E "succeeded|open"; done`
+## Task 6: What command did the attacker use to scan the network reachable via the jumpbox, allowing them to target internal developer systems?
 
-# Task 7: What was the exfiltration URI where the attacker exfiltrated a sensitive file?
+The attacker's shell history was recovered from `/home/adminsvc/.ash_history`.
 
-<img width="1104" height="432" alt="image" src="https://github.com/user-attachments/assets/96a57a2c-2321-4549-9986-dc77e1ff60a8" />
+It contained a Netcat-based scanning loop targeting the internal `192.168.18.0/24` subnet and attempting connections across the entire TCP port range.
 
-Ans: `https://devv.coding.eu/process`
+![Shell History Analysis](https://github.com/user-attachments/assets/928b1add-5020-485a-be99-02eca1a0076f)
 
-# Conclusion
+**Recovered command:**
+
+```bash
+for ip in {1..254}; do nc -zvw 1 192.168.18.$ip 1-65535 2>&1 | grep -E "succeeded|open"; done
+```
+
+**Answer:**
+
+```bash
+for ip in {1..254}; do nc -zvw 1 192.168.18.$ip 1-65535 2>&1 | grep -E "succeeded|open"; done
+```
+
+## Task 7: What was the exfiltration URI where the attacker exfiltrated a sensitive file?
+
+Analysis of the available evidence revealed the external endpoint used by the attacker to exfiltrate a sensitive file.
+
+![Exfiltration Analysis](https://github.com/user-attachments/assets/96a57a2c-2321-4549-9986-dc77e1ff60a8)
+
+**Answer:** `https://devv.coding.eu/process`
+
+---
+
+## Conclusion
+
+The investigation revealed an attack chain involving an authentication bypass, unauthorized account access, internal network reconnaissance, and data exfiltration.
+
+The attacker exploited **CVE-2026-123158** to gain access through the `adminsvc` account, used Netcat to discover accessible services across the internal network, and ultimately exfiltrated sensitive information to an external endpoint.
+
+This Sherlock demonstrates the importance of Linux authentication security, shell history analysis, and log investigation when reconstructing attacker activity.
