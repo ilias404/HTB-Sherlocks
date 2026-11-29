@@ -21,7 +21,7 @@ The `/etc/os-release` file contains information about the installed Linux distri
 
 A search based on the identified authentication bypass vulnerability led to the corresponding CVE identifier.
 
-![CVE Identification](<img width="681" height="531" alt="image" src="https://github.com/user-attachments/assets/236729c1-052a-4460-a75e-cde5b9810de5" />)
+<img width="681" height="531" alt="image" src="https://github.com/user-attachments/assets/236729c1-052a-4460-a75e-cde5b9810de5" />
 
 **Answer:** `CVE-2026-123158`
 
