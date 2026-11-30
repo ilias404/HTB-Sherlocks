@@ -214,3 +214,6 @@ The leaked memory data provided heap addresses that facilitated the subsequent e
 The attacker then established a remote shell connection over TCP port `4444`, executed commands on the compromised server, and searched the filesystem for database files.
 
 The exploitation activity also resulted in multiple Apache worker crashes, providing further evidence of the impact on the server.
+
+<img width="573" height="414" alt="image" src="https://github.com/user-attachments/assets/2b797161-7da1-4bf6-b198-6a25b5be6c87" />
+
