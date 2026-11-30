@@ -163,9 +163,24 @@ By following the TCP stream, we can identify commands executed by the attacker.
 
 ## Task 10: What port was used for the remote code execution shell?
 
+Inspecting the `Packet Details` pane on Wireshark reveals the port used by the attacker.
 
+<img width="952" height="399" alt="image" src="https://github.com/user-attachments/assets/f1ee4bde-4d32-4566-a506-1f17d4a216af" />
 
+**Answer:** `4444`
 
+## Task 11: When did the exploit cause a second crash of an Apache worker process?
 
+To identify the second Apache worker crash, we inspected the Apache `error.log` for process termination events.
+
+We searched for crash-related indicators such as segfault, signal 11, and Apache child process termination messages.
+
+By examining the timestamps of these events and correlating them with the exploitation activity, we identified the second worker crash caused by the exploit.
+
+<img width="1495" height="130" alt="image" src="https://github.com/user-attachments/assets/bda2264d-bb12-48c2-b82a-4a51a4e0cdfd" />
+
+**Answer:** `2026-10-28 08:47:42`
+
+## Task 12: What is the command executed to find database files on the compromised server?
 
 
