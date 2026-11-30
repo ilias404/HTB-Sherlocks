@@ -115,19 +115,28 @@ The relevant entry showed:
 
 To identify the cookie used to deliver the leaked heap memory, we correlated the large multipart POST requests in the Apache `access.log` with the corresponding entries in the `error.log`.
 
-One particularly suspicious request stood out because of its unusually large size. It was a POST request to:
-
-```text
-/api/health.php
-```
+By filtering `access.log` for `POST` requests, one entry originating from `192.168.72.1` stood out because of its unusually large response size (`774455` bytes) compared to normal baseline traffic:
 
 <img width="1919" height="399" alt="image" src="https://github.com/user-attachments/assets/6bf53143-aa08-44ea-bc5c-accd673e3b36" />
 
+This gave us the correlation anchors needed to pivot to the error.log:
 
-The request contained a large multipart body, which was consistent with the PHP session upload progress mechanism used by the exploitation technique.
+Client IP: `192.168.72.1`
 
-Next, we examined the corresponding PHP session initialization entries in the `error.log`. These entries showed the server generating a `Set-Cookie` response header containing a PHP session cookie.
+Timestamp: `28/Oct/2026:08:43:01`
 
-The cookie value was unusually large and contained the leaked memory data, making it the delivery mechanism used by the exploit.
+Endpoint: `/api/health.php`
+
+Next, we filtered the error.log by the attacker's IP address and target script to locate the matching mod_dumpio trace:
+
+<img width="1919" height="632" alt="image" src="https://github.com/user-attachments/assets/522eb375-d8e5-45d2-ad32-fb405b1164ee" />
+
+Matching the 08:43:01 timestamp identified the exact TCP connection via the client's ephemeral source port (49339), along with PHP session initialization warnings confirming abuse of PHP's session handling mechanism.
+
+To isolate the response headers from the 774 KB memory dump body, we filtered the outgoing dumpio_out stream on that specific connection for Set-Cookie headers:
+
+<img width="1919" height="779" alt="image" src="https://github.com/user-attachments/assets/84bd07b6-8570-4228-96d9-2a9ae822b333" />
+
+The output confirmed a 773,518-byte Set-Cookie value assigned to PHPSESSID, containing the URL-encoded heap memory leak delivered back to the attacker.
 
 **Answer:** `PHPSESSID`
