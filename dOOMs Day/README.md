@@ -75,3 +75,5 @@ Ans: `CVE-2026-109618, CVE-2026-109619`
 Ans:`134217728` 
 
 ## Task 7: The exploit leaks heap memory from the server to retrieve a heap address value, which is then used to facilitate the remote code execution process. What is the name of the cookie through which this leaked data is delivered to the attacker?
+
+Ans:`PHPSESSID` 
