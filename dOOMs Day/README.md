@@ -121,6 +121,9 @@ One particularly suspicious request stood out because of its unusually large siz
 /api/health.php
 ```
 
+<img width="1919" height="399" alt="image" src="https://github.com/user-attachments/assets/6bf53143-aa08-44ea-bc5c-accd673e3b36" />
+
+
 The request contained a large multipart body, which was consistent with the PHP session upload progress mechanism used by the exploitation technique.
 
 Next, we examined the corresponding PHP session initialization entries in the `error.log`. These entries showed the server generating a `Set-Cookie` response header containing a PHP session cookie.
