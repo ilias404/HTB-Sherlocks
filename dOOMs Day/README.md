@@ -155,8 +155,9 @@ On Debian-based systems, Apache commonly runs under the `www-data` user. Therefo
 
 <img width="1919" height="286" alt="image" src="https://github.com/user-attachments/assets/b74fd85d-63f7-4c9f-816c-647d44920914" />
 
-<img width="956" height="538" alt="image" src="https://github.com/user-attachments/assets/d111d06b-1a16-4747-a308-a221f5a3fa75" />
+By following the TCP stream, we can identify commands executed by the attacker.
 
+<img width="956" height="538" alt="image" src="https://github.com/user-attachments/assets/d111d06b-1a16-4747-a308-a221f5a3fa75" />
 
 **Answer:** `2026-10-28 08:43:02`
 
