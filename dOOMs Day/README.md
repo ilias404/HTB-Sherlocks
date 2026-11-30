@@ -1,5 +1,7 @@
 # dOOMs Day
 
+<img width="432" height="234" alt="image" src="https://github.com/user-attachments/assets/f590bd58-ca11-49cc-8513-c089793629f4" />
+
 # Sherlock Scenario
 
 > Suspicious traffic was observed on one of the internal development servers at DevNotes.org. Server logs and a packet capture (PCAP) from the subnet were provided for investigation.
