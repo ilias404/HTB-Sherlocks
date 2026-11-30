@@ -119,13 +119,11 @@ By filtering `access.log` for `POST` requests, one entry originating from `192.1
 
 <img width="1919" height="399" alt="image" src="https://github.com/user-attachments/assets/6bf53143-aa08-44ea-bc5c-accd673e3b36" />
 
-This gave us the correlation anchors needed to pivot to the error.log:
+This gave us the correlation anchors needed to pivot to the `error.log`:
 
-Client IP: `192.168.72.1`
-
-Timestamp: `28/Oct/2026:08:43:01`
-
-Endpoint: `/api/health.php`
+- **Client IP:** `192.168.72.1`
+- **Timestamp:** `28/Oct/2026:08:43:01`
+- **Endpoint:** `/api/health.php`
 
 Next, we filtered the error.log by the attacker's IP address and target script to locate the matching mod_dumpio trace:
 
