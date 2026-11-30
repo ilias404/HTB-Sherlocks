@@ -183,4 +183,8 @@ By examining the timestamps of these events and correlating them with the exploi
 
 ## Task 12: What is the command executed to find database files on the compromised server?
 
+Following the TCP stream in Wireshark allows us to inspect the cleartext session and identify the exact commands executed by the attacker:
 
+<img width="940" height="677" alt="image" src="https://github.com/user-attachments/assets/b2ad644d-bc1c-4c09-b44b-ece7fabba60b" />
+
+**Answer:** `find / -type f \( -name "*.sqlite" -o -name "*.sqlite3" -o -name "*.db" -o -name "*.db3" -o -name "*.s3db" -o -name "*.sl3" \) 2>/dev/null`
